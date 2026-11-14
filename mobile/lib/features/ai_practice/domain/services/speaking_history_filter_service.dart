@@ -1,5 +1,5 @@
 import 'package:mobile/features/ai_practice/domain/models/speaking_session_result.dart';
-import 'package:mobile/features/ai_practice/domain/models/spealking_history_filter.dart';
+import 'package:mobile/features/ai_practice/domain/models/speaking_history_filter.dart';
 
 class SpeakingHistoryFilterService {
   const SpeakingHistoryFilterService();

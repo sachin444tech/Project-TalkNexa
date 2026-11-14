@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 
-import 'package:mobile/features/ai_practice/domain/models/spealking_history_filter.dart';
+import 'package:mobile/features/ai_practice/domain/models/speaking_history_filter.dart';
 
 class SpeakingHistoryFilterBar extends StatelessWidget {
   final SpeakingHistoryFilter selectedFilter;

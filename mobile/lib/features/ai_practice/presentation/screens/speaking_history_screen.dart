@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:mobile/features/ai_practice/data/repositories/ai_practice_repository_provider.dart';
 import 'package:mobile/features/ai_practice/domain/models/speaking_session_result.dart';
-import 'package:mobile/features/ai_practice/domain/models/spealking_history_filter.dart';
+import 'package:mobile/features/ai_practice/domain/models/speaking_history_filter.dart';
 import 'package:mobile/features/ai_practice/domain/repositories/speaking_session_repository.dart';
 import 'package:mobile/features/ai_practice/presentation/screens/speaking_session_details_screen.dart';
 import 'package:mobile/features/ai_practice/presentation/widgets/speaking_progress_chart.dart';
@@ -15,6 +15,9 @@ import 'package:mobile/features/ai_practice/presentation/widgets/scenario_progre
 import 'package:mobile/features/ai_practice/presentation/widgets/scenario_recommendations_card.dart';
 import 'package:mobile/features/ai_practice/domain/services/speaking_history_filter_service.dart';
 import 'package:mobile/features/ai_practice/presentation/widgets/speaking_history_filter_bar.dart';
+import 'package:mobile/features/ai_practice/domain/models/speaking_history_sort.dart';
+import 'package:mobile/features/ai_practice/domain/services/speaking_history_sort_service.dart';
+import 'package:mobile/features/ai_practice/presentation/widgets/speaking_history_sort_menu.dart';
 
 class SpeakingHistoryScreen extends StatefulWidget {
   const SpeakingHistoryScreen({super.key});
@@ -25,6 +28,11 @@ class SpeakingHistoryScreen extends StatefulWidget {
 
 class _SpeakingHistoryScreenState extends State<SpeakingHistoryScreen> {
   SpeakingHistoryFilter _selectedFilter = SpeakingHistoryFilter.all;
+
+  SpeakingHistorySort _selectedSort = SpeakingHistorySort.newestFirst;
+
+  final SpeakingHistorySortService _sortService =
+      const SpeakingHistorySortService();
 
   final SpeakingHistoryFilterService _filterService =
       const SpeakingHistoryFilterService();
@@ -97,6 +105,11 @@ class _SpeakingHistoryScreenState extends State<SpeakingHistoryScreen> {
             filter: _selectedFilter,
           );
 
+          final sortedSessions = _sortService.sortSessions(
+            sessions: filteredSessions,
+            sort: _selectedSort,
+          );
+
           if (sessions.isEmpty) {
             return _buildEmptyState();
           }
@@ -159,6 +172,19 @@ class _SpeakingHistoryScreenState extends State<SpeakingHistoryScreen> {
                   },
                 ),
 
+                const SizedBox(height: 16),
+
+                SpeakingHistorySortMenu(
+                  selectedSort: _selectedSort,
+                  onSortChanged: (sort) {
+                    setState(() {
+                      _selectedSort = sort;
+                    });
+                  },
+                ),
+
+                const SizedBox(height: 18),
+
                 const SizedBox(height: 18),
 
                 if (filteredSessions.isEmpty)
@@ -177,7 +203,7 @@ class _SpeakingHistoryScreenState extends State<SpeakingHistoryScreen> {
                     ),
                   )
                 else
-                  ...filteredSessions.map(
+                  ...sortedSessions.map(
                     (session) => Padding(
                       padding: const EdgeInsets.only(bottom: 14),
                       child: _buildSessionCard(session),

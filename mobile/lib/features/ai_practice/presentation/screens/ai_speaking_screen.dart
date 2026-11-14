@@ -61,9 +61,8 @@ class _AiSpeakingScreenState extends State<AiSpeakingScreen> {
   int _spokenTurnCount = 0;
   int _spokenWordCount = 0;
   int _correctedTurnCount = 0;
-  double? _finalSessionScore;
+
   SpeakingSessionMetrics? _finalSessionMetrics;
-  SpeakingSessionResult? _finalSessionResult;
 
   SpeakingSessionMetrics get _sessionMetrics {
     final totalDurationSeconds = widget.duration * 60;
@@ -528,10 +527,6 @@ class _AiSpeakingScreenState extends State<AiSpeakingScreen> {
     );
   }
 
-  Future<List<SpeakingSessionResult>> _loadSessionHistory() {
-    return _sessionRepository.getSessions();
-  }
-
   Future<void> _endSession() async {
     if (_sessionEnded) return;
 
@@ -539,11 +534,10 @@ class _AiSpeakingScreenState extends State<AiSpeakingScreen> {
 
     final sessionResult = _buildSessionResult();
     final sessionMetrics = sessionResult.metrics;
-    final sessionScore = sessionMetrics.accuracyScore;
+    
+    final sessionScore = sessionMetrics.practiceScore;
 
-    _finalSessionResult = sessionResult;
     _finalSessionMetrics = sessionMetrics;
-    _finalSessionScore = sessionScore;
 
     try {
       await _sessionRepository.saveSession(sessionResult);
