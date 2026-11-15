@@ -18,6 +18,8 @@ import 'package:mobile/features/ai_practice/presentation/widgets/speaking_histor
 import 'package:mobile/features/ai_practice/domain/models/speaking_history_sort.dart';
 import 'package:mobile/features/ai_practice/domain/services/speaking_history_sort_service.dart';
 import 'package:mobile/features/ai_practice/presentation/widgets/speaking_history_sort_menu.dart';
+import 'package:mobile/features/ai_practice/domain/models/speaking_history_search.dart';
+import 'package:mobile/features/ai_practice/presentation/widgets/speaking_history_search_bar.dart';
 
 class SpeakingHistoryScreen extends StatefulWidget {
   const SpeakingHistoryScreen({super.key});
@@ -30,6 +32,10 @@ class _SpeakingHistoryScreenState extends State<SpeakingHistoryScreen> {
   SpeakingHistoryFilter _selectedFilter = SpeakingHistoryFilter.all;
 
   SpeakingHistorySort _selectedSort = SpeakingHistorySort.newestFirst;
+
+  String _searchQuery = '';
+
+  final SpeakingHistorySearch _searchService = const SpeakingHistorySearch();
 
   final SpeakingHistorySortService _sortService =
       const SpeakingHistorySortService();
@@ -105,8 +111,15 @@ class _SpeakingHistoryScreenState extends State<SpeakingHistoryScreen> {
             filter: _selectedFilter,
           );
 
+          final searchedSessions = _searchService
+              .searchSessions<SpeakingSessionResult>(
+                sessions: filteredSessions,
+                query: _searchQuery,
+                getScenario: (session) => session.scenario,
+              );
+
           final sortedSessions = _sortService.sortSessions(
-            sessions: filteredSessions,
+            sessions: searchedSessions,
             sort: _selectedSort,
           );
 
@@ -163,6 +176,16 @@ class _SpeakingHistoryScreenState extends State<SpeakingHistoryScreen> {
 
                 const SizedBox(height: 14),
 
+                SpeakingHistorySearchBar(
+                  onSearchChanged: (query) {
+                    setState(() {
+                      _searchQuery = query;
+                    });
+                  },
+                ),
+
+                const SizedBox(height: 16),
+
                 SpeakingHistoryFilterBar(
                   selectedFilter: _selectedFilter,
                   onFilterChanged: (filter) {
@@ -187,7 +210,7 @@ class _SpeakingHistoryScreenState extends State<SpeakingHistoryScreen> {
 
                 const SizedBox(height: 18),
 
-                if (filteredSessions.isEmpty)
+                if (sortedSessions.isEmpty)
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(24),
