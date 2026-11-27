@@ -20,6 +20,7 @@ import 'package:mobile/features/ai_practice/domain/services/speaking_history_sor
 import 'package:mobile/features/ai_practice/presentation/widgets/speaking_history_sort_menu.dart';
 import 'package:mobile/features/ai_practice/domain/models/speaking_history_search.dart';
 import 'package:mobile/features/ai_practice/presentation/widgets/speaking_history_search_bar.dart';
+import 'package:mobile/features/ai_practice/presentation/screens/speaking_session_comparison_setup_screen.dart';
 
 class SpeakingHistoryScreen extends StatefulWidget {
   const SpeakingHistoryScreen({super.key});
@@ -171,6 +172,35 @@ class _SpeakingHistoryScreenState extends State<SpeakingHistoryScreen> {
                     fontSize: 19,
                     fontWeight: FontWeight.w800,
                     color: Color(0xFF0F172A),
+                  ),
+                ),
+
+                const SizedBox(height: 14),
+
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: sessions.length < 2
+                        ? null
+                        : () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) =>
+                                    const SpeakingSessionComparisonSetupScreen(),
+                              ),
+                            );
+                          },
+                    icon: const Icon(Icons.compare_arrows_rounded),
+                    label: const Text('Compare Speaking Sessions'),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: const Color(0xFF2563EB),
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      side: const BorderSide(color: Color(0xFF2563EB)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
                   ),
                 ),
 
