@@ -1,3 +1,9 @@
+import 'package:share_plus/share_plus.dart';
+
+import 'package:mobile/features/ai_practice/domain/models/speaking_session_export.dart';
+import 'package:mobile/features/ai_practice/domain/services/speaking_session_export_service.dart';
+import 'package:mobile/features/ai_practice/presentation/widgets/speaking_session_export_button.dart';
+
 import 'package:flutter/material.dart';
 
 import 'package:mobile/features/ai_practice/domain/models/speaking_session_result.dart';
@@ -5,10 +11,27 @@ import 'package:mobile/features/ai_practice/domain/models/speaking_session_resul
 class SpeakingSessionDetailsScreen extends StatelessWidget {
   final SpeakingSessionResult session;
 
-  const SpeakingSessionDetailsScreen({
-    super.key,
-    required this.session,
-  });
+  const SpeakingSessionDetailsScreen({super.key, required this.session});
+
+  Future<void> _exportSession(BuildContext context) async {
+    const exportService = SpeakingSessionExportService();
+
+    final export = SpeakingSessionExport.fromSession(session);
+
+    final report = exportService.generateReport(export);
+
+    final box = context.findRenderObject() as RenderBox?;
+
+    await SharePlus.instance.share(
+      ShareParams(
+        text: report,
+        subject: 'TalkNexa Speaking Session Report',
+        sharePositionOrigin: box != null
+            ? box.localToGlobal(Offset.zero) & box.size
+            : null,
+      ),
+    );
+  }
 
   String _formatDate(DateTime date) {
     final day = date.day.toString().padLeft(2, '0');
@@ -63,10 +86,7 @@ class SpeakingSessionDetailsScreen extends StatelessWidget {
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [
-                    Color(0xFF2563EB),
-                    Color(0xFF7C3AED),
-                  ],
+                  colors: [Color(0xFF2563EB), Color(0xFF7C3AED)],
                 ),
                 borderRadius: BorderRadius.circular(24),
               ),
@@ -80,10 +100,7 @@ class SpeakingSessionDetailsScreen extends StatelessWidget {
                   const SizedBox(height: 12),
                   const Text(
                     'Session Performance',
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: 15,
-                    ),
+                    style: TextStyle(color: Colors.white70, fontSize: 15),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -197,59 +214,49 @@ class SpeakingSessionDetailsScreen extends StatelessWidget {
               child: const Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(
-                    Icons.info_outline_rounded,
-                    color: Color(0xFF2563EB),
-                  ),
+                  Icon(Icons.info_outline_rounded, color: Color(0xFF2563EB)),
                   SizedBox(width: 12),
                   Expanded(
                     child: Text(
                       'Your score is based on the current TalkNexa '
                       'session metrics. We will improve the scoring '
                       'system in a future lesson.',
-                      style: TextStyle(
-                        color: Color(0xFF1E40AF),
-                        height: 1.5,
-                      ),
+                      style: TextStyle(color: Color(0xFF1E40AF), height: 1.5),
                     ),
                   ),
                 ],
               ),
             ),
+            const SizedBox(height: 24),
+
+            SpeakingSessionExportButton(
+              onPressed: () => _exportSession(context),
+            ),
+
+            const SizedBox(height: 20),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildDetailTile(
-    IconData icon,
-    String title,
-    String value,
-  ) {
+  Widget _buildDetailTile(IconData icon, String title, String value) {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: const Color(0xFFE2E8F0),
-        ),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
       ),
       child: Row(
         children: [
-          Icon(
-            icon,
-            color: const Color(0xFF2563EB),
-          ),
+          Icon(icon, color: const Color(0xFF2563EB)),
           const SizedBox(width: 14),
           Expanded(
             child: Text(
               title,
-              style: const TextStyle(
-                color: Color(0xFF64748B),
-              ),
+              style: const TextStyle(color: Color(0xFF64748B)),
             ),
           ),
           Text(
@@ -264,29 +271,19 @@ class SpeakingSessionDetailsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildStatCard(
-    String title,
-    String value,
-    IconData icon,
-  ) {
+  Widget _buildStatCard(String title, String value, IconData icon) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: const Color(0xFFE2E8F0),
-        ),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            icon,
-            color: const Color(0xFF7C3AED),
-            size: 24,
-          ),
+          Icon(icon, color: const Color(0xFF7C3AED), size: 24),
           const SizedBox(height: 12),
           Text(
             value,
@@ -297,12 +294,7 @@ class SpeakingSessionDetailsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          Text(
-            title,
-            style: const TextStyle(
-              color: Color(0xFF64748B),
-            ),
-          ),
+          Text(title, style: const TextStyle(color: Color(0xFF64748B))),
         ],
       ),
     );
