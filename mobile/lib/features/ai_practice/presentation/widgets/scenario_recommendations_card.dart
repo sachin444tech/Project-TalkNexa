@@ -61,13 +61,11 @@ class ScenarioRecommendationsCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 18),
-
             if (recommendations.isEmpty)
               const Text(
                 'Great work! You are building consistency across all available scenarios.',
                 style: TextStyle(fontSize: 14),
               ),
-
             ...recommendations.map(
               (recommendation) => _RecommendationItem(
                 recommendation: recommendation,
@@ -104,9 +102,32 @@ class _RecommendationItem extends StatelessWidget {
     }
   }
 
+  Color _getPriorityColor() {
+    switch (recommendation.priority) {
+      case RecommendationPriority.high:
+        return const Color(0xFFDC2626);
+      case RecommendationPriority.medium:
+        return const Color(0xFFD97706);
+      case RecommendationPriority.low:
+        return const Color(0xFF16A34A);
+    }
+  }
+
+  String _getPriorityLabel() {
+    switch (recommendation.priority) {
+      case RecommendationPriority.high:
+        return 'HIGH PRIORITY';
+      case RecommendationPriority.medium:
+        return 'MEDIUM PRIORITY';
+      case RecommendationPriority.low:
+        return 'LOW PRIORITY';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final priorityColor = _getPriorityColor();
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -138,18 +159,42 @@ class _RecommendationItem extends StatelessWidget {
                 Text(
                   recommendation.scenario,
                   style: const TextStyle(
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w700,
                     fontSize: 15,
                   ),
                 ),
-                const SizedBox(height: 5),
+                const SizedBox(height: 7),
+
+                // Recommendation priority.
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 9,
+                    vertical: 5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: priorityColor.withValues(alpha: 0.10),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Text(
+                    _getPriorityLabel(),
+                    style: TextStyle(
+                      color: priorityColor,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 8),
                 Text(
                   recommendation.reason,
                   style: TextStyle(
                     fontSize: 12,
                     color: colorScheme.onSurfaceVariant,
+                    height: 1.4,
                   ),
                 ),
+
                 if (recommendation.sessionCount > 0) ...[
                   const SizedBox(height: 7),
                   Text(
@@ -163,6 +208,32 @@ class _RecommendationItem extends StatelessWidget {
                     ),
                   ),
                 ],
+
+                const SizedBox(height: 10),
+
+                // Personalized action tip.
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.tips_and_updates_outlined,
+                      size: 16,
+                      color: colorScheme.primary,
+                    ),
+                    const SizedBox(width: 7),
+                    Expanded(
+                      child: Text(
+                        recommendation.actionTip,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: colorScheme.onSurface,
+                          fontWeight: FontWeight.w600,
+                          height: 1.4,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
