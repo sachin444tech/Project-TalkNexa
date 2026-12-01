@@ -21,6 +21,9 @@ import 'package:mobile/features/ai_practice/presentation/widgets/speaking_histor
 import 'package:mobile/features/ai_practice/domain/models/speaking_history_search.dart';
 import 'package:mobile/features/ai_practice/presentation/widgets/speaking_history_search_bar.dart';
 import 'package:mobile/features/ai_practice/presentation/screens/speaking_session_comparison_setup_screen.dart';
+import 'package:mobile/features/ai_practice/domain/models/speaking_goal_settings.dart';
+import 'package:mobile/features/ai_practice/presentation/screens/speaking_goal_settings_screen.dart';
+import 'package:mobile/features/ai_practice/data/services/speaking_goal_storage_service.dart';
 
 class SpeakingHistoryScreen extends StatefulWidget {
   const SpeakingHistoryScreen({super.key});
@@ -30,6 +33,12 @@ class SpeakingHistoryScreen extends StatefulWidget {
 }
 
 class _SpeakingHistoryScreenState extends State<SpeakingHistoryScreen> {
+  SpeakingGoalSettings _goalSettings = const SpeakingGoalSettings();
+  final SpeakingGoalStorageService _goalStorageService =
+      SpeakingGoalStorageService();
+
+  bool _isLoadingGoalSettings = true;
+
   SpeakingHistoryFilter _selectedFilter = SpeakingHistoryFilter.all;
 
   SpeakingHistorySort _selectedSort = SpeakingHistorySort.newestFirst;
@@ -49,10 +58,44 @@ class _SpeakingHistoryScreenState extends State<SpeakingHistoryScreen> {
 
   late Future<List<SpeakingSessionResult>> _sessionsFuture;
 
+  void _showGoalMessage(String message) {
+  if (!mounted) return;
+
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text(message),
+    ),
+  );
+}
+
   @override
   void initState() {
     super.initState();
     _sessionsFuture = _repository.getSessions();
+    _loadGoalSettings();
+  }
+
+  Future<void> _loadGoalSettings() async {
+    try {
+      final settings = await _goalStorageService.loadSettings();
+
+      if (!mounted) return;
+
+      setState(() {
+        _goalSettings = settings;
+        _isLoadingGoalSettings = false;
+      });
+    } catch (error) {
+      if (!mounted) return;
+
+      setState(() {
+        _isLoadingGoalSettings = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not load saved speaking goals.')),
+      );
+    }
   }
 
   Future<void> _refreshSessions() async {
@@ -155,7 +198,70 @@ class _SpeakingHistoryScreenState extends State<SpeakingHistoryScreen> {
                 SpeakingAchievementsCard(sessions: sessions),
                 const SizedBox(height: 24),
 
-                SpeakingChallengesCard(sessions: sessions),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Expanded(
+                      child: Text(
+                        'Speaking Challenges',
+                        style: TextStyle(
+                          fontSize: 19,
+                          fontWeight: FontWeight.w800,
+                          color: Color(0xFF0F172A),
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: 'Customize speaking goals',
+                      onPressed: _isLoadingGoalSettings
+                          ? null
+                          : () async {
+                              final updatedSettings =
+                                  await Navigator.push<SpeakingGoalSettings>(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) =>
+                                          SpeakingGoalSettingsScreen(
+                                            initialSettings: _goalSettings,
+                                          ),
+                                    ),
+                                  );
+
+                              if (!mounted || updatedSettings == null) return;
+
+                              try {
+                                final saved = await _goalStorageService
+                                    .saveSettings(updatedSettings);
+
+                                if (!mounted) return;
+
+                                if (!saved) {
+                                  _showGoalMessage('Could not save speaking goals. Please try again.');
+                                }
+
+                                setState(() {
+                                  _goalSettings = updatedSettings;
+                                });
+
+                                _showGoalMessage('Speaking goals saved successfully!');
+                              } catch (error) {
+                                if (!mounted) return;
+
+                                _showGoalMessage('Something went wrong while saving your goals.');
+                              }
+                            },
+                      icon: const Icon(
+                        Icons.tune_rounded,
+                        color: Color(0xFF2563EB),
+                      ),
+                    ),
+                  ],
+                ),
+
+                SpeakingChallengesCard(
+                  sessions: sessions,
+                  settings: _goalSettings,
+                ),
                 const SizedBox(height: 24),
 
                 ScenarioProgressCard(sessions: sessions),

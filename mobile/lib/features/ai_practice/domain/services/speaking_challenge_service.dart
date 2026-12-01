@@ -1,25 +1,21 @@
 
 import 'package:mobile/features/ai_practice/domain/models/speaking_challenge.dart';
+import 'package:mobile/features/ai_practice/domain/models/speaking_goal_settings.dart';
 import 'package:mobile/features/ai_practice/domain/models/speaking_session_result.dart';
 
 class SpeakingChallengeService {
   const SpeakingChallengeService();
 
   List<SpeakingChallenge> calculateChallenges(
-    List<SpeakingSessionResult> sessions,
-  ) {
+    List<SpeakingSessionResult> sessions, {
+    SpeakingGoalSettings settings = const SpeakingGoalSettings(),
+  }) {
     final now = DateTime.now();
 
-    final today = DateTime(
-      now.year,
-      now.month,
-      now.day,
-    );
+    final today = DateTime(now.year, now.month, now.day);
 
     // Monday is the first day of the week.
-    final weekStart = today.subtract(
-      Duration(days: today.weekday - 1),
-    );
+    final weekStart = today.subtract(Duration(days: today.weekday - 1));
 
     final todaySessions = sessions.where((session) {
       final date = session.completedAt.toLocal();
@@ -29,23 +25,22 @@ class SpeakingChallengeService {
           date.day == today.day;
     }).toList();
 
+    final tomorrow = today.add(const Duration(days: 1));
+
     final weeklySessions = sessions.where((session) {
       final date = session.completedAt.toLocal();
 
-      return !date.isBefore(weekStart) &&
-          !date.isAfter(today.add(const Duration(days: 1)));
+      return !date.isBefore(weekStart) && date.isBefore(tomorrow);
     }).toList();
 
     final todayWords = todaySessions.fold<int>(
       0,
-      (total, session) =>
-          total + session.metrics.spokenWordCount,
+      (total, session) => total + session.metrics.spokenWordCount,
     );
 
     final weeklyWords = weeklySessions.fold<int>(
       0,
-      (total, session) =>
-          total + session.metrics.spokenWordCount,
+      (total, session) => total + session.metrics.spokenWordCount,
     );
 
     final weeklyActiveDays = weeklySessions
@@ -61,40 +56,43 @@ class SpeakingChallengeService {
       _createChallenge(
         id: 'daily_speaker',
         title: 'Daily Speaker',
-        description: 'Complete one speaking session today.',
-        target: 1,
+        description:
+            'Complete ${settings.dailySessionTarget} speaking sessions today.',
+        target: settings.dailySessionTarget,
         current: todaySessions.length,
         unit: 'sessions',
       ),
       _createChallenge(
         id: 'word_builder',
         title: 'Word Builder',
-        description: 'Speak 100 words today.',
-        target: 100,
+        description: 'Speak ${settings.dailyWordTarget} words today.',
+        target: settings.dailyWordTarget,
         current: todayWords,
         unit: 'words',
       ),
       _createChallenge(
         id: 'weekly_champion',
         title: 'Weekly Champion',
-        description: 'Complete five speaking sessions this week.',
-        target: 5,
+        description:
+            'Complete ${settings.weeklySessionTarget} speaking sessions this week.',
+        target: settings.weeklySessionTarget,
         current: weeklySessions.length,
         unit: 'sessions',
       ),
       _createChallenge(
         id: 'word_explorer',
         title: 'Word Explorer',
-        description: 'Speak 500 words this week.',
-        target: 500,
+        description: 'Speak ${settings.weeklyWordTarget} words this week.',
+        target: settings.weeklyWordTarget,
         current: weeklyWords,
         unit: 'words',
       ),
       _createChallenge(
         id: 'consistency_master',
         title: 'Consistency Master',
-        description: 'Practise on three different days this week.',
-        target: 3,
+        description:
+            'Practise on ${settings.weeklyActiveDayTarget} different days this week.',
+        target: settings.weeklyActiveDayTarget,
         current: weeklyActiveDays,
         unit: 'days',
       ),

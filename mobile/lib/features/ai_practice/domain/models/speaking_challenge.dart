@@ -25,6 +25,8 @@ class SpeakingChallenge {
   }
 
   int get remaining {
+    if (target <= 0) return 0;
+
     return (target - currentProgress).clamp(0, target);
   }
 }
