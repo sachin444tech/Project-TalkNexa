@@ -1,13 +1,9 @@
-
 import 'package:flutter/material.dart';
 
 class SpeakingHistorySearchBar extends StatelessWidget {
   final ValueChanged<String> onSearchChanged;
 
-  const SpeakingHistorySearchBar({
-    super.key,
-    required this.onSearchChanged,
-  });
+  const SpeakingHistorySearchBar({super.key, required this.onSearchChanged});
 
   @override
   Widget build(BuildContext context) {

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'package:mobile/features/ai_practice/domain/models/speaking_goal_settings.dart';
@@ -32,8 +31,7 @@ class _SpeakingGoalSettingsScreenState
     _dailyWordTarget = widget.initialSettings.dailyWordTarget;
     _weeklySessionTarget = widget.initialSettings.weeklySessionTarget;
     _weeklyWordTarget = widget.initialSettings.weeklyWordTarget;
-    _weeklyActiveDayTarget =
-        widget.initialSettings.weeklyActiveDayTarget;
+    _weeklyActiveDayTarget = widget.initialSettings.weeklyActiveDayTarget;
   }
 
   void _saveSettings() {
@@ -65,15 +63,9 @@ class _SpeakingGoalSettingsScreenState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              title,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
+            Text(title, style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 4),
-            Text(
-              description,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+            Text(description, style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 12),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -107,9 +99,7 @@ class _SpeakingGoalSettingsScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Speaking Goals'),
-      ),
+      appBar: AppBar(title: const Text('Speaking Goals')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

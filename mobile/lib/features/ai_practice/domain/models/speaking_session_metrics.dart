@@ -1,4 +1,3 @@
-
 class SpeakingSessionMetrics {
   final int spokenTurnCount;
   final int spokenWordCount;
@@ -18,19 +17,15 @@ class SpeakingSessionMetrics {
   /// Maximum score: 100.
   double get practiceScore {
     // Maximum 40 points for speaking turns.
-    final turnScore =
-        (spokenTurnCount / 10).clamp(0.0, 1.0) * 40;
+    final turnScore = (spokenTurnCount / 10).clamp(0.0, 1.0) * 40;
 
     // Maximum 40 points for words spoken.
-    final wordScore =
-        (spokenWordCount / 150).clamp(0.0, 1.0) * 40;
+    final wordScore = (spokenWordCount / 150).clamp(0.0, 1.0) * 40;
 
     // Maximum 20 points for session duration.
-    final durationScore =
-        (durationSeconds / 300).clamp(0.0, 1.0) * 20;
+    final durationScore = (durationSeconds / 300).clamp(0.0, 1.0) * 20;
 
-    return (turnScore + wordScore + durationScore)
-        .clamp(0.0, 100.0);
+    return (turnScore + wordScore + durationScore).clamp(0.0, 100.0);
   }
 
   /// Temporary compatibility getter for existing screens and code.

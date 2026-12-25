@@ -1,8 +1,7 @@
 import 'package:mobile/features/ai_practice/domain/models/speaking_session_result.dart';
 import 'package:mobile/features/ai_practice/domain/repositories/speaking_session_repository.dart';
 
-class InMemorySpeakingSessionRepository
-    implements SpeakingSessionRepository {
+class InMemorySpeakingSessionRepository implements SpeakingSessionRepository {
   final List<SpeakingSessionResult> _sessions = [];
 
   @override
@@ -13,9 +12,7 @@ class InMemorySpeakingSessionRepository
   @override
   Future<List<SpeakingSessionResult>> getSessions() async {
     final sortedSessions = List<SpeakingSessionResult>.from(_sessions)
-      ..sort(
-        (a, b) => b.completedAt.compareTo(a.completedAt),
-      );
+      ..sort((a, b) => b.completedAt.compareTo(a.completedAt));
 
     return List.unmodifiable(sortedSessions);
   }
@@ -25,6 +22,5 @@ class InMemorySpeakingSessionRepository
     _sessions.clear();
   }
 
-  List<SpeakingSessionResult> get sessions =>
-      List.unmodifiable(_sessions);
+  List<SpeakingSessionResult> get sessions => List.unmodifiable(_sessions);
 }

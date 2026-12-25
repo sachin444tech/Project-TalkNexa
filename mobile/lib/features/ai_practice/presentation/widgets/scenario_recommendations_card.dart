@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'package:mobile/features/ai_practice/domain/models/scenario_recommendation.dart';
@@ -8,17 +7,15 @@ import 'package:mobile/features/ai_practice/domain/services/scenario_recommendat
 class ScenarioRecommendationsCard extends StatelessWidget {
   final List<SpeakingSessionResult> sessions;
 
-  const ScenarioRecommendationsCard({
-    super.key,
-    required this.sessions,
-  });
+  const ScenarioRecommendationsCard({super.key, required this.sessions});
 
   @override
   Widget build(BuildContext context) {
     const recommendationService = ScenarioRecommendationService();
 
-    final recommendations =
-        recommendationService.generateRecommendations(sessions);
+    final recommendations = recommendationService.generateRecommendations(
+      sessions,
+    );
 
     return Card(
       elevation: 0,
@@ -44,10 +41,7 @@ class ScenarioRecommendationsCard extends StatelessWidget {
                 const Expanded(
                   child: Text(
                     'Recommended for You',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                 ),
               ],
@@ -67,9 +61,8 @@ class ScenarioRecommendationsCard extends StatelessWidget {
                 style: TextStyle(fontSize: 14),
               ),
             ...recommendations.map(
-              (recommendation) => _RecommendationItem(
-                recommendation: recommendation,
-              ),
+              (recommendation) =>
+                  _RecommendationItem(recommendation: recommendation),
             ),
           ],
         ),
@@ -81,9 +74,7 @@ class ScenarioRecommendationsCard extends StatelessWidget {
 class _RecommendationItem extends StatelessWidget {
   final ScenarioRecommendation recommendation;
 
-  const _RecommendationItem({
-    required this.recommendation,
-  });
+  const _RecommendationItem({required this.recommendation});
 
   IconData _getScenarioIcon(String scenario) {
     switch (scenario.toLowerCase()) {

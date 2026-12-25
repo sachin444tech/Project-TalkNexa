@@ -15,8 +15,7 @@ class SpeakingHistoryFilterService {
     }
 
     return sessions.where((session) {
-      return session.scenario.toLowerCase() ==
-          selectedScenario.toLowerCase();
+      return session.scenario.toLowerCase() == selectedScenario.toLowerCase();
     }).toList();
   }
 }

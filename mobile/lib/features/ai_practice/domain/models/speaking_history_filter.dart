@@ -1,4 +1,3 @@
-
 enum SpeakingHistoryFilter {
   all,
   jobInterview,

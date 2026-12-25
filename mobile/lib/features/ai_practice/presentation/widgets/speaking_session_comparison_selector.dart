@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'package:mobile/features/ai_practice/domain/models/speaking_session_result.dart';
@@ -23,7 +22,8 @@ class SpeakingSessionComparisonSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final canCompare = selectedPreviousId != null &&
+    final canCompare =
+        selectedPreviousId != null &&
         selectedLatestId != null &&
         selectedPreviousId != selectedLatestId;
 
@@ -32,10 +32,7 @@ class SpeakingSessionComparisonSelector extends StatelessWidget {
       children: [
         const Text(
           'Choose Sessions to Compare',
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w800,
-          ),
+          style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 16),
 
@@ -84,20 +81,13 @@ class SpeakingSessionComparisonSelector extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: const TextStyle(
-            fontWeight: FontWeight.w700,
-          ),
-        ),
+        Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
         const SizedBox(height: 8),
         DropdownButtonFormField<String>(
           initialValue: selectedId,
           isExpanded: true,
           decoration: InputDecoration(
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
           ),
           hint: const Text('Select a speaking session'),
           items: sessions.map((session) {

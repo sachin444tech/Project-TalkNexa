@@ -1,4 +1,3 @@
-
 import 'package:mobile/features/ai_practice/domain/models/speaking_session_result.dart';
 
 class SpeakingSessionExport {
@@ -22,9 +21,7 @@ class SpeakingSessionExport {
     required this.durationSeconds,
   });
 
-  factory SpeakingSessionExport.fromSession(
-    SpeakingSessionResult session,
-  ) {
+  factory SpeakingSessionExport.fromSession(SpeakingSessionResult session) {
     return SpeakingSessionExport(
       title: 'TalkNexa Speaking Session Report',
       scenario: session.scenario,

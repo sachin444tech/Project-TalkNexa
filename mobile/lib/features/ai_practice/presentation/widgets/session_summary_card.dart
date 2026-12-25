@@ -6,10 +6,7 @@ import 'package:mobile/features/ai_practice/domain/models/speaking_session_metri
 class SessionSummaryCard extends StatelessWidget {
   final SpeakingSessionMetrics metrics;
 
-  const SessionSummaryCard({
-    super.key,
-    required this.metrics,
-  });
+  const SessionSummaryCard({super.key, required this.metrics});
 
   @override
   Widget build(BuildContext context) {
@@ -21,9 +18,7 @@ class SessionSummaryCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: AppColors.primary.withValues(alpha: 0.10),
-        ),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.10)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,10 +33,7 @@ class SessionSummaryCard extends StatelessWidget {
               SizedBox(width: 10),
               Text(
                 'Your Session',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                ),
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
               ),
             ],
           ),
@@ -54,7 +46,7 @@ class SessionSummaryCard extends StatelessWidget {
                   '${score.toStringAsFixed(0)}/100',
                   style: const TextStyle(
                     fontSize: 42,
-                  fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w900,
                     color: AppColors.primary,
                   ),
                 ),
@@ -113,7 +105,7 @@ class SessionSummaryCard extends StatelessWidget {
             ],
           ),
         ],
-       ),
+      ),
     );
   }
 
@@ -154,11 +146,7 @@ class _MetricItem extends StatelessWidget {
             color: AppColors.primary.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(12),
           ),
-          child: Icon(
-            icon,
-            size: 18,
-            color: AppColors.primary,
-          ),
+          child: Icon(icon, size: 18, color: AppColors.primary),
         ),
         const SizedBox(width: 10),
         Column(
@@ -175,10 +163,7 @@ class _MetricItem extends StatelessWidget {
             const SizedBox(height: 2),
             Text(
               value,
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w800,
-              ),
+              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
             ),
           ],
         ),

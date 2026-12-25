@@ -4,34 +4,30 @@ import 'package:mobile/features/ai_practice/domain/models/speaking_session_resul
 class SpeakingStreakCard extends StatelessWidget {
   final List<SpeakingSessionResult> sessions;
 
-  const SpeakingStreakCard({
-    super.key,
-    required this.sessions,
-  });
+  const SpeakingStreakCard({super.key, required this.sessions});
 
   static const int weeklyGoal = 5;
 
   int _dateKey(DateTime date) {
     final localDate = date.toLocal();
-    return localDate.year * 10000 +
-        localDate.month * 100 +
-        localDate.day;
+    return localDate.year * 10000 + localDate.month * 100 + localDate.day;
   }
 
   int _getCurrentStreak(Set<int> activeDays) {
     final today = DateTime.now();
     final todayKey = _dateKey(today);
-    final yesterdayKey = _dateKey(
-      today.subtract(const Duration(days: 1)),
-    );
+    final yesterdayKey = _dateKey(today.subtract(const Duration(days: 1)));
 
     DateTime currentDay;
 
     if (activeDays.contains(todayKey)) {
       currentDay = DateTime(today.year, today.month, today.day);
     } else if (activeDays.contains(yesterdayKey)) {
-      currentDay = DateTime(today.year, today.month, today.day)
-          .subtract(const Duration(days: 1));
+      currentDay = DateTime(
+        today.year,
+        today.month,
+        today.day,
+      ).subtract(const Duration(days: 1));
     } else {
       return 0;
     }
@@ -94,9 +90,7 @@ class SpeakingStreakCard extends StatelessWidget {
     final today = DateTime(now.year, now.month, now.day);
 
     // Monday is the first day of the week.
-    final weekStart = today.subtract(
-      Duration(days: today.weekday - 1),
-    );
+    final weekStart = today.subtract(Duration(days: today.weekday - 1));
 
     final weeklySessions = sessions.where((session) {
       final sessionDate = session.completedAt.toLocal();
@@ -127,9 +121,7 @@ class SpeakingStreakCard extends StatelessWidget {
     return Card(
       elevation: 0,
       color: theme.colorScheme.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Column(
@@ -200,9 +192,7 @@ class SpeakingStreakCard extends StatelessWidget {
                 minHeight: 10,
                 backgroundColor: theme.colorScheme.surfaceContainerHighest,
                 valueColor: AlwaysStoppedAnimation<Color>(
-                  goalCompleted
-                      ? Colors.green
-                      : theme.colorScheme.primary,
+                  goalCompleted ? Colors.green : theme.colorScheme.primary,
                 ),
               ),
             ),

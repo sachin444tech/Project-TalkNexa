@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:mobile/features/ai_practice/domain/models/speaking_achievement.dart';
 import 'package:mobile/features/ai_practice/domain/models/speaking_session_result.dart';
@@ -16,15 +15,16 @@ class SpeakingAchievementService {
       (total, session) => total + session.metrics.spokenWordCount,
     );
 
-    final activeDays = sessions
-        .map((session) {
-          final date = session.completedAt.toLocal();
+    final activeDays =
+        sessions
+            .map((session) {
+              final date = session.completedAt.toLocal();
 
-          return DateTime(date.year, date.month, date.day);
-        })
-        .toSet()
-        .toList()
-      ..sort();
+              return DateTime(date.year, date.month, date.day);
+            })
+            .toSet()
+            .toList()
+          ..sort();
 
     final longestStreak = _calculateLongestStreak(activeDays);
 
@@ -105,9 +105,7 @@ class SpeakingAchievementService {
     int current = 1;
 
     for (int i = 1; i < activeDays.length; i++) {
-      final difference = activeDays[i]
-          .difference(activeDays[i - 1])
-          .inDays;
+      final difference = activeDays[i].difference(activeDays[i - 1]).inDays;
 
       if (difference == 1) {
         current++;

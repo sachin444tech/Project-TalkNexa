@@ -1,4 +1,3 @@
-
 class SpeakingHistorySearch {
   const SpeakingHistorySearch();
 

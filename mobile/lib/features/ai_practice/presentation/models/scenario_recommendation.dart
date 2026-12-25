@@ -1,4 +1,3 @@
-
 class ScenarioRecommendation {
   final String scenario;
   final String reason;

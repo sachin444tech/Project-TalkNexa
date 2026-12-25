@@ -14,10 +14,10 @@ class VoiceConfig {
   });
 
   static const defaultConfig = VoiceConfig(
-  language: 'en-US',
-  speechRate: 0.48,
-  pitch: 1.0,
-  volume: 1.0,
-  voice: 'en-us-x-tpf-local',
+    language: 'en-US',
+    speechRate: 0.48,
+    pitch: 1.0,
+    volume: 1.0,
+    voice: 'en-us-x-tpf-local',
   );
 }

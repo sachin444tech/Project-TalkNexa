@@ -1,4 +1,3 @@
-
 import 'package:mobile/features/ai_practice/domain/models/scenario_recommendation.dart';
 import 'package:mobile/features/ai_practice/domain/models/speaking_session_result.dart';
 
@@ -37,15 +36,15 @@ class ScenarioRecommendationService {
             averageScore: 0,
             sessionCount: 0,
             priority: RecommendationPriority.high,
-            actionTip:
-                'Complete your first $scenario speaking session.',
+            actionTip: 'Complete your first $scenario speaking session.',
           ),
         );
 
         continue;
       }
 
-      final averageScore = scenarioSessions.fold<double>(
+      final averageScore =
+          scenarioSessions.fold<double>(
             0,
             (total, session) => total + session.metrics.practiceScore,
           ) /
@@ -55,8 +54,9 @@ class ScenarioRecommendationService {
         (a, b) => a.completedAt.isAfter(b.completedAt) ? a : b,
       );
 
-      final daysSincePractice =
-          DateTime.now().difference(latestSession.completedAt).inDays;
+      final daysSincePractice = DateTime.now()
+          .difference(latestSession.completedAt)
+          .inDays;
 
       // Low practice engagement.
       if (averageScore < 60) {

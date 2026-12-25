@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'package:mobile/features/ai_practice/data/repositories/ai_practice_repository_provider.dart';
@@ -29,8 +28,8 @@ class _SpeakingSessionComparisonSetupScreenState
   }
 
   void _loadSessions() {
-    _sessionsFuture =
-        AiPracticeRepositoryProvider.speakingSessionRepository.getSessions();
+    _sessionsFuture = AiPracticeRepositoryProvider.speakingSessionRepository
+        .getSessions();
   }
 
   void _compareSessions(List<SpeakingSessionResult> sessions) {
@@ -54,9 +53,7 @@ class _SpeakingSessionComparisonSetupScreenState
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => SpeakingSessionComparisonScreen(
-          comparison: comparison,
-        ),
+        builder: (_) => SpeakingSessionComparisonScreen(comparison: comparison),
       ),
     );
   }
@@ -64,17 +61,12 @@ class _SpeakingSessionComparisonSetupScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Compare Sessions'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('Compare Sessions'), centerTitle: true),
       body: FutureBuilder<List<SpeakingSessionResult>>(
         future: _sessionsFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
 
           if (snapshot.hasError) {
@@ -151,18 +143,12 @@ class _SpeakingSessionComparisonSetupScreenState
               children: [
                 const Text(
                   'Track Your Improvement',
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w800,
-                  ),
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
                 ),
                 const SizedBox(height: 8),
                 const Text(
                   'Choose two speaking sessions to see how your practice activity has changed.',
-                  style: TextStyle(
-                    color: Colors.grey,
-                    height: 1.5,
-                  ),
+                  style: TextStyle(color: Colors.grey, height: 1.5),
                 ),
                 const SizedBox(height: 28),
                 SpeakingSessionComparisonSelector(

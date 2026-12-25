@@ -1,4 +1,3 @@
-
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:mobile/features/ai_practice/domain/models/speaking_goal_settings.dart';
@@ -18,12 +17,10 @@ class SpeakingGoalStorageService {
       dailyWordTarget: preferences.getInt(_dailyWordKey) ?? 100,
       weeklySessionTarget: preferences.getInt(_weeklySessionKey) ?? 5,
       weeklyWordTarget: preferences.getInt(_weeklyWordKey) ?? 500,
-      weeklyActiveDayTarget:
-          preferences.getInt(_weeklyActiveDayKey) ?? 3,
+      weeklyActiveDayTarget: preferences.getInt(_weeklyActiveDayKey) ?? 3,
     );
   }
 
-  
   Future<bool> saveSettings(SpeakingGoalSettings settings) async {
     final preferences = await SharedPreferences.getInstance();
 
@@ -32,10 +29,7 @@ class SpeakingGoalStorageService {
       preferences.setInt(_dailyWordKey, settings.dailyWordTarget),
       preferences.setInt(_weeklySessionKey, settings.weeklySessionTarget),
       preferences.setInt(_weeklyWordKey, settings.weeklyWordTarget),
-      preferences.setInt(
-        _weeklyActiveDayKey,
-        settings.weeklyActiveDayTarget,
-      ),
+      preferences.setInt(_weeklyActiveDayKey, settings.weeklyActiveDayTarget),
     ]);
 
     return results.every((saved) => saved);

@@ -5,6 +5,7 @@ import 'package:mobile/features/ai_practice/domain/models/speaking_session_resul
 import 'package:mobile/features/ai_practice/domain/models/speaking_history_filter.dart';
 import 'package:mobile/features/ai_practice/domain/repositories/speaking_session_repository.dart';
 import 'package:mobile/features/ai_practice/presentation/screens/speaking_session_details_screen.dart';
+import 'package:mobile/features/ai_practice/presentation/widgets/speakig_goal_achievement_card.dart';
 import 'package:mobile/features/ai_practice/presentation/widgets/speaking_progress_chart.dart';
 import 'package:mobile/features/ai_practice/presentation/widgets/speaking_progress_insights.dart';
 import 'package:mobile/features/ai_practice/presentation/widgets/speaking_streak_card.dart';
@@ -24,6 +25,10 @@ import 'package:mobile/features/ai_practice/presentation/screens/speaking_sessio
 import 'package:mobile/features/ai_practice/domain/models/speaking_goal_settings.dart';
 import 'package:mobile/features/ai_practice/presentation/screens/speaking_goal_settings_screen.dart';
 import 'package:mobile/features/ai_practice/data/services/speaking_goal_storage_service.dart';
+import 'package:mobile/features/ai_practice/domain/models/speaking_goal_achievement.dart';
+import 'package:mobile/features/ai_practice/domain/services/speaking_challenge_service.dart';
+import 'package:mobile/features/ai_practice/domain/services/speaking_goal_achievement_service.dart';
+import 'package:mobile/features/ai_practice/data/services/speaking_goal_achievement_storage_service.dart';
 
 class SpeakingHistoryScreen extends StatefulWidget {
   const SpeakingHistoryScreen({super.key});
@@ -36,6 +41,9 @@ class _SpeakingHistoryScreenState extends State<SpeakingHistoryScreen> {
   SpeakingGoalSettings _goalSettings = const SpeakingGoalSettings();
   final SpeakingGoalStorageService _goalStorageService =
       SpeakingGoalStorageService();
+
+  final SpeakingGoalAchievementStorageService _achievementStorageService =
+      SpeakingGoalAchievementStorageService();
 
   bool _isLoadingGoalSettings = true;
 
@@ -58,15 +66,23 @@ class _SpeakingHistoryScreenState extends State<SpeakingHistoryScreen> {
 
   late Future<List<SpeakingSessionResult>> _sessionsFuture;
 
-  void _showGoalMessage(String message) {
-  if (!mounted) return;
+  final SpeakingChallengeService _challengeService =
+      const SpeakingChallengeService();
 
-  ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(
-      content: Text(message),
-    ),
-  );
-}
+  final SpeakingGoalAchievementService _goalAchievementService =
+      const SpeakingGoalAchievementService();
+
+  List<SpeakingGoalAchievement> _goalAchievements = [];
+
+  bool _isCheckingGoalAchievements = false;
+
+  void _showGoalMessage(String message) {
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
+  }
 
   @override
   void initState() {
@@ -85,6 +101,7 @@ class _SpeakingHistoryScreenState extends State<SpeakingHistoryScreen> {
         _goalSettings = settings;
         _isLoadingGoalSettings = false;
       });
+      await _checkGoalAchievements();
     } catch (error) {
       if (!mounted) return;
 
@@ -98,12 +115,109 @@ class _SpeakingHistoryScreenState extends State<SpeakingHistoryScreen> {
     }
   }
 
-  Future<void> _refreshSessions() async {
+  String _getAchievementStorageKey(String challengeId, DateTime date) {
+    const dailyChallenges = {'daily_speaker', 'word_builder'};
+
+    late final DateTime periodStart;
+
+    if (dailyChallenges.contains(challengeId)) {
+      periodStart = DateTime(date.year, date.month, date.day);
+    } else {
+      final today = DateTime(date.year, date.month, date.day);
+      periodStart = today.subtract(Duration(days: today.weekday - 1));
+    }
+
+    final dateKey =
+        '${periodStart.year}-${periodStart.month.toString().padLeft(2, '0')}-${periodStart.day.toString().padLeft(2, '0')}';
+
+    return '${challengeId}_$dateKey';
+  }
+
+  Future<void> _checkGoalAchievements() async {
+    if (_isCheckingGoalAchievements) return;
+
     setState(() {
-      _sessionsFuture = _repository.getSessions();
+      _isCheckingGoalAchievements = true;
     });
 
-    await _sessionsFuture;
+    try {
+      final sessions = await _sessionsFuture;
+      final shownKeys = await _achievementStorageService
+          .loadShownAchievements();
+
+      final currentChallenges = _challengeService.calculateChallenges(
+        sessions,
+        settings: _goalSettings,
+      );
+
+      final completedChallenges = _goalAchievementService
+          .findNewlyCompletedChallenges(
+            previousChallenges: const [],
+            currentChallenges: currentChallenges,
+          );
+
+      final now = DateTime.now();
+
+      final newAchievements = completedChallenges.where((challenge) {
+        final key = _getAchievementStorageKey(challenge.id, now);
+        return !shownKeys.contains(key);
+      }).toList();
+
+      final achievements = newAchievements.map((challenge) {
+        return SpeakingGoalAchievement(
+          challengeId: challenge.id,
+          title: challenge.title,
+          description: challenge.description,
+          celebrationMessage:
+              'Amazing! You have completed your ${challenge.title} goal!',
+          achievedAt: now,
+        );
+      }).toList();
+
+      final keysToSave = newAchievements
+          .map((challenge) => _getAchievementStorageKey(challenge.id, now))
+          .toList();
+
+      if (keysToSave.isNotEmpty) {
+        await _achievementStorageService.markAchievementsAsShown(keysToSave);
+      }
+
+      if (!mounted) return;
+
+      setState(() {
+        _goalAchievements = achievements;
+      });
+    } catch (error) {
+      debugPrint('Goal achievement check failed: $error');
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isCheckingGoalAchievements = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _refreshSessions() async {
+    try {
+      final updatedSessions = await _repository.getSessions();
+
+      if (!mounted) return;
+
+      setState(() {
+        _sessionsFuture = Future.value(updatedSessions);
+      });
+
+      await _checkGoalAchievements();
+    } catch (error) {
+      if (!mounted) return;
+
+      setState(() {
+        _sessionsFuture = _repository.getSessions();
+      });
+
+      _showGoalMessage('Could not refresh speaking history.');
+    }
   }
 
   String _formatDate(DateTime date) {
@@ -236,18 +350,24 @@ class _SpeakingHistoryScreenState extends State<SpeakingHistoryScreen> {
                                 if (!mounted) return;
 
                                 if (!saved) {
-                                  _showGoalMessage('Could not save speaking goals. Please try again.');
+                                  _showGoalMessage(
+                                    'Could not save speaking goals. Please try again.',
+                                  );
                                 }
 
                                 setState(() {
                                   _goalSettings = updatedSettings;
                                 });
 
-                                _showGoalMessage('Speaking goals saved successfully!');
+                                _showGoalMessage(
+                                  'Speaking goals saved successfully!',
+                                );
                               } catch (error) {
                                 if (!mounted) return;
 
-                                _showGoalMessage('Something went wrong while saving your goals.');
+                                _showGoalMessage(
+                                  'Something went wrong while saving your goals.',
+                                );
                               }
                             },
                       icon: const Icon(
@@ -256,6 +376,23 @@ class _SpeakingHistoryScreenState extends State<SpeakingHistoryScreen> {
                       ),
                     ),
                   ],
+                ),
+
+                ..._goalAchievements.map(
+                  (achievement) => Padding(
+                    padding: const EdgeInsets.only(bottom: 20),
+                    child: SpeakingGoalAchievementCard(
+                      achievement: achievement,
+                      onDismiss: () {
+                        setState(() {
+                          _goalAchievements.removeWhere(
+                            (item) =>
+                                item.challengeId == achievement.challengeId,
+                          );
+                        });
+                      },
+                    ),
+                  ),
                 ),
 
                 SpeakingChallengesCard(

@@ -1,4 +1,3 @@
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -6,8 +5,7 @@ import 'package:mobile/features/ai_practice/domain/models/speaking_session_resul
 import 'package:mobile/features/ai_practice/domain/repositories/speaking_session_repository.dart';
 import 'package:mobile/features/ai_practice/domain/models/speaking_session_metrics.dart';
 
-class FirestoreSpeakingSessionRepository
-    implements SpeakingSessionRepository {
+class FirestoreSpeakingSessionRepository implements SpeakingSessionRepository {
   final FirebaseFirestore _firestore;
   final FirebaseAuth _firebaseAuth;
 
@@ -61,8 +59,7 @@ class FirestoreSpeakingSessionRepository
       final metrics = SpeakingSessionMetrics(
         spokenTurnCount: (data['spokenTurnCount'] as num?)?.toInt() ?? 0,
         spokenWordCount: (data['spokenWordCount'] as num?)?.toInt() ?? 0,
-        correctedTurnCount:
-            (data['correctedTurnCount'] as num?)?.toInt() ?? 0,
+        correctedTurnCount: (data['correctedTurnCount'] as num?)?.toInt() ?? 0,
         durationSeconds: (data['durationSeconds'] as num?)?.toInt() ?? 0,
       );
 

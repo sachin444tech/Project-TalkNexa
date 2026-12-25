@@ -534,7 +534,7 @@ class _AiSpeakingScreenState extends State<AiSpeakingScreen> {
 
     final sessionResult = _buildSessionResult();
     final sessionMetrics = sessionResult.metrics;
-    
+
     final sessionScore = sessionMetrics.practiceScore;
 
     _finalSessionMetrics = sessionMetrics;

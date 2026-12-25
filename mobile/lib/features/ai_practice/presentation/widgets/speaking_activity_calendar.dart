@@ -1,22 +1,17 @@
-
 import 'package:flutter/material.dart';
 import 'package:mobile/features/ai_practice/domain/models/speaking_session_result.dart';
 
 class SpeakingActivityCalendar extends StatefulWidget {
   final List<SpeakingSessionResult> sessions;
 
-  const SpeakingActivityCalendar({
-    super.key,
-    required this.sessions,
-  });
+  const SpeakingActivityCalendar({super.key, required this.sessions});
 
   @override
   State<SpeakingActivityCalendar> createState() =>
       _SpeakingActivityCalendarState();
 }
 
-class _SpeakingActivityCalendarState
-    extends State<SpeakingActivityCalendar> {
+class _SpeakingActivityCalendarState extends State<SpeakingActivityCalendar> {
   late DateTime _selectedMonth;
 
   @override
@@ -35,11 +30,7 @@ class _SpeakingActivityCalendarState
 
       if (date.year == _selectedMonth.year &&
           date.month == _selectedMonth.month) {
-        activity.update(
-          date.day,
-          (count) => count + 1,
-          ifAbsent: () => 1,
-        );
+        activity.update(date.day, (count) => count + 1, ifAbsent: () => 1);
       }
     }
 
@@ -98,7 +89,8 @@ class _SpeakingActivityCalendarState
 
     final today = DateTime.now();
 
-    final isCurrentMonth = _selectedMonth.year == today.year &&
+    final isCurrentMonth =
+        _selectedMonth.year == today.year &&
         _selectedMonth.month == today.month;
 
     final cells = <Widget>[];
@@ -113,20 +105,14 @@ class _SpeakingActivityCalendarState
       final isToday = isCurrentMonth && day == today.day;
 
       cells.add(
-        _CalendarDay(
-          day: day,
-          sessionCount: sessionCount,
-          isToday: isToday,
-        ),
+        _CalendarDay(day: day, sessionCount: sessionCount, isToday: isToday),
       );
     }
 
     return Card(
       elevation: 0,
       color: theme.colorScheme.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Column(
@@ -165,9 +151,7 @@ class _SpeakingActivityCalendarState
                   ),
                 ),
                 IconButton(
-                  onPressed: isCurrentMonth
-                      ? null
-                      : () => _changeMonth(1),
+                  onPressed: isCurrentMonth ? null : () => _changeMonth(1),
                   icon: const Icon(Icons.chevron_right),
                   tooltip: 'Next month',
                 ),
@@ -242,10 +226,7 @@ class _SpeakingActivityCalendarState
                   ),
                 ),
                 const SizedBox(width: 7),
-                Text(
-                  'Practised',
-                  style: theme.textTheme.bodySmall,
-                ),
+                Text('Practised', style: theme.textTheme.bodySmall),
                 const SizedBox(width: 18),
                 Container(
                   width: 12,
@@ -256,10 +237,7 @@ class _SpeakingActivityCalendarState
                   ),
                 ),
                 const SizedBox(width: 7),
-                Text(
-                  'No practice',
-                  style: theme.textTheme.bodySmall,
-                ),
+                Text('No practice', style: theme.textTheme.bodySmall),
               ],
             ),
           ],
@@ -296,10 +274,7 @@ class _CalendarDay extends StatelessWidget {
               : theme.colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(10),
           border: isToday
-              ? Border.all(
-                  color: theme.colorScheme.tertiary,
-                  width: 2,
-                )
+              ? Border.all(color: theme.colorScheme.tertiary, width: 2)
               : null,
         ),
         alignment: Alignment.center,
@@ -309,9 +284,7 @@ class _CalendarDay extends StatelessWidget {
             Text(
               '$day',
               style: theme.textTheme.bodyMedium?.copyWith(
-                color: isActive
-                    ? Colors.white
-                    : theme.colorScheme.onSurface,
+                color: isActive ? Colors.white : theme.colorScheme.onSurface,
                 fontWeight: isToday || isActive
                     ? FontWeight.bold
                     : FontWeight.normal,

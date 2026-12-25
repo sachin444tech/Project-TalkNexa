@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'package:mobile/features/ai_practice/domain/models/speaking_achievement.dart';
@@ -8,10 +7,7 @@ import 'package:mobile/features/ai_practice/domain/services/speaking_achievement
 class SpeakingAchievementsCard extends StatelessWidget {
   final List<SpeakingSessionResult> sessions;
 
-  const SpeakingAchievementsCard({
-    super.key,
-    required this.sessions,
-  });
+  const SpeakingAchievementsCard({super.key, required this.sessions});
 
   @override
   Widget build(BuildContext context) {
@@ -19,18 +15,14 @@ class SpeakingAchievementsCard extends StatelessWidget {
 
     const achievementService = SpeakingAchievementService();
 
-    final achievements =
-        achievementService.calculateAchievements(sessions);
+    final achievements = achievementService.calculateAchievements(sessions);
 
-    final unlockedCount =
-        achievements.where((item) => item.isUnlocked).length;
+    final unlockedCount = achievements.where((item) => item.isUnlocked).length;
 
     return Card(
       elevation: 0,
       color: theme.colorScheme.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Column(
@@ -72,17 +64,14 @@ class SpeakingAchievementsCard extends StatelessWidget {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: achievements.length,
-              gridDelegate:
-                  const SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 crossAxisSpacing: 12,
                 mainAxisSpacing: 12,
                 childAspectRatio: 0.88,
               ),
               itemBuilder: (context, index) {
-                return _AchievementBadge(
-                  achievement: achievements[index],
-                );
+                return _AchievementBadge(achievement: achievements[index]);
               },
             ),
           ],
@@ -95,9 +84,7 @@ class SpeakingAchievementsCard extends StatelessWidget {
 class _AchievementBadge extends StatelessWidget {
   final SpeakingAchievement achievement;
 
-  const _AchievementBadge({
-    required this.achievement,
-  });
+  const _AchievementBadge({required this.achievement});
 
   @override
   Widget build(BuildContext context) {
@@ -167,8 +154,7 @@ class _AchievementBadge extends StatelessWidget {
             child: LinearProgressIndicator(
               value: achievement.progress,
               minHeight: 5,
-              backgroundColor:
-                  theme.colorScheme.surfaceContainerHighest,
+              backgroundColor: theme.colorScheme.surfaceContainerHighest,
               valueColor: AlwaysStoppedAnimation<Color>(
                 unlocked ? Colors.amber.shade700 : badgeColor,
               ),

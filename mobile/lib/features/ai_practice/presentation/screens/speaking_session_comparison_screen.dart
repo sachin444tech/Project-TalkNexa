@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'package:mobile/features/ai_practice/domain/models/speaking_session_comparison.dart';
@@ -7,10 +6,7 @@ import 'package:mobile/features/ai_practice/domain/services/speaking_session_com
 class SpeakingSessionComparisonScreen extends StatelessWidget {
   final SpeakingSessionComparison comparison;
 
-  const SpeakingSessionComparisonScreen({
-    super.key,
-    required this.comparison,
-  });
+  const SpeakingSessionComparisonScreen({super.key, required this.comparison});
 
   static const Color _primaryColor = Color(0xFF2563EB);
   static const Color _secondaryColor = Color(0xFF7C3AED);
@@ -49,27 +45,19 @@ class SpeakingSessionComparisonScreen extends StatelessWidget {
             const SizedBox(height: 8),
             const Text(
               'Compare your speaking practice across two sessions.',
-              style: TextStyle(
-                color: Color(0xFF64748B),
-                height: 1.5,
-              ),
+              style: TextStyle(color: Color(0xFF64748B), height: 1.5),
             ),
             const SizedBox(height: 24),
 
-            _buildSessionHeader(
-              previous.scenario,
-              latest.scenario,
-            ),
+            _buildSessionHeader(previous.scenario, latest.scenario),
 
             const SizedBox(height: 20),
 
             _buildComparisonCard(
               title: 'Practice Engagement Score',
               icon: Icons.emoji_events_rounded,
-              previousValue:
-                  previous.metrics.practiceScore.toStringAsFixed(1),
-              latestValue:
-                  latest.metrics.practiceScore.toStringAsFixed(1),
+              previousValue: previous.metrics.practiceScore.toStringAsFixed(1),
+              latestValue: latest.metrics.practiceScore.toStringAsFixed(1),
               difference: comparison.scoreDifference,
               higherIsBetter: true,
             ),
@@ -77,10 +65,8 @@ class SpeakingSessionComparisonScreen extends StatelessWidget {
             _buildComparisonCard(
               title: 'Words Spoken',
               icon: Icons.record_voice_over_rounded,
-              previousValue:
-                  '${previous.metrics.spokenWordCount}',
-              latestValue:
-                  '${latest.metrics.spokenWordCount}',
+              previousValue: '${previous.metrics.spokenWordCount}',
+              latestValue: '${latest.metrics.spokenWordCount}',
               difference: comparison.wordDifference.toDouble(),
               higherIsBetter: true,
             ),
@@ -88,10 +74,8 @@ class SpeakingSessionComparisonScreen extends StatelessWidget {
             _buildComparisonCard(
               title: 'Speaking Turns',
               icon: Icons.chat_rounded,
-              previousValue:
-                  '${previous.metrics.spokenTurnCount}',
-              latestValue:
-                  '${latest.metrics.spokenTurnCount}',
+              previousValue: '${previous.metrics.spokenTurnCount}',
+              latestValue: '${latest.metrics.spokenTurnCount}',
               difference: comparison.turnDifference.toDouble(),
               higherIsBetter: true,
             ),
@@ -99,14 +83,9 @@ class SpeakingSessionComparisonScreen extends StatelessWidget {
             _buildComparisonCard(
               title: 'Practice Duration',
               icon: Icons.timer_rounded,
-              previousValue: _formatDuration(
-                previous.metrics.durationSeconds,
-              ),
-              latestValue: _formatDuration(
-                latest.metrics.durationSeconds,
-              ),
-              difference:
-                  comparison.durationDifference.toDouble(),
+              previousValue: _formatDuration(previous.metrics.durationSeconds),
+              latestValue: _formatDuration(latest.metrics.durationSeconds),
+              difference: comparison.durationDifference.toDouble(),
               higherIsBetter: true,
               differenceLabel: _formatDuration(
                 comparison.durationDifference.abs(),
@@ -158,10 +137,7 @@ class SpeakingSessionComparisonScreen extends StatelessWidget {
                 'These comparisons reflect your practice activity. '
                 'They do not represent a formal measurement of '
                 'English proficiency.',
-                style: TextStyle(
-                  color: Color(0xFF1E40AF),
-                  height: 1.5,
-                ),
+                style: TextStyle(color: Color(0xFF1E40AF), height: 1.5),
               ),
             ),
           ],
@@ -170,17 +146,11 @@ class SpeakingSessionComparisonScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSessionHeader(
-    String previousScenario,
-    String latestScenario,
-  ) {
+  Widget _buildSessionHeader(String previousScenario, String latestScenario) {
     return Row(
       children: [
         Expanded(
-          child: _buildSessionLabel(
-            'Previous Session',
-            previousScenario,
-          ),
+          child: _buildSessionLabel('Previous Session', previousScenario),
         ),
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 10),
@@ -190,38 +160,25 @@ class SpeakingSessionComparisonScreen extends StatelessWidget {
             size: 28,
           ),
         ),
-        Expanded(
-          child: _buildSessionLabel(
-            'Latest Session',
-            latestScenario,
-          ),
-        ),
+        Expanded(child: _buildSessionLabel('Latest Session', latestScenario)),
       ],
     );
   }
 
-  Widget _buildSessionLabel(
-    String title,
-    String scenario,
-  ) {
+  Widget _buildSessionLabel(String title, String scenario) {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: const Color(0xFFE2E8F0),
-        ),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             title,
-            style: const TextStyle(
-              fontSize: 12,
-              color: Color(0xFF64748B),
-            ),
+            style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
           ),
           const SizedBox(height: 8),
           Text(
@@ -245,30 +202,25 @@ class SpeakingSessionComparisonScreen extends StatelessWidget {
     required bool higherIsBetter,
     String? differenceLabel,
   }) {
-    final improved = higherIsBetter
-        ? difference > 0
-        : difference < 0;
+    final improved = higherIsBetter ? difference > 0 : difference < 0;
 
-    final decreased = higherIsBetter
-        ? difference < 0
-        : difference > 0;
+    final decreased = higherIsBetter ? difference < 0 : difference > 0;
 
     final statusColor = improved
         ? Colors.green
         : decreased
-            ? Colors.red
-            : Colors.blueGrey;
+        ? Colors.red
+        : Colors.blueGrey;
 
     final status = improved
         ? 'Increased'
         : decreased
-            ? 'Decreased'
-            : 'No change';
+        ? 'Decreased'
+        : 'No change';
 
-    final change = differenceLabel ??
-        difference.abs().toStringAsFixed(
-          difference % 1 == 0 ? 0 : 1,
-        );
+    final change =
+        differenceLabel ??
+        difference.abs().toStringAsFixed(difference % 1 == 0 ? 0 : 1);
 
     return Container(
       width: double.infinity,
@@ -277,9 +229,7 @@ class SpeakingSessionComparisonScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: const Color(0xFFE2E8F0),
-        ),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -304,10 +254,7 @@ class SpeakingSessionComparisonScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               _buildValueColumn('Previous', previousValue),
-              const Icon(
-                Icons.arrow_forward_rounded,
-                color: Color(0xFF94A3B8),
-              ),
+              const Icon(Icons.arrow_forward_rounded, color: Color(0xFF94A3B8)),
               _buildValueColumn('Latest', latestValue),
             ],
           ),
@@ -318,8 +265,8 @@ class SpeakingSessionComparisonScreen extends StatelessWidget {
                 improved
                     ? Icons.trending_up
                     : decreased
-                        ? Icons.trending_down
-                        : Icons.trending_flat,
+                    ? Icons.trending_down
+                    : Icons.trending_flat,
                 color: statusColor,
                 size: 20,
               ),
@@ -346,10 +293,7 @@ class SpeakingSessionComparisonScreen extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 12,
-            color: Color(0xFF64748B),
-          ),
+          style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
         ),
         const SizedBox(height: 5),
         Text(
@@ -364,19 +308,14 @@ class SpeakingSessionComparisonScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSummaryTile(
-    IconData icon,
-    String summary,
-  ) {
+  Widget _buildSummaryTile(IconData icon, String summary) {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: const Color(0xFFE2E8F0),
-        ),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -386,10 +325,7 @@ class SpeakingSessionComparisonScreen extends StatelessWidget {
           Expanded(
             child: Text(
               summary,
-              style: const TextStyle(
-                color: Color(0xFF334155),
-                height: 1.5,
-              ),
+              style: const TextStyle(color: Color(0xFF334155), height: 1.5),
             ),
           ),
         ],

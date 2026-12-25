@@ -25,8 +25,8 @@ class AiVoiceSelector {
           language: 'en-US',
           speechRate: 0.50,
           pitch: 1.05,
-        volume: 1.0,
-        voice: 'en-us-x-tpf-local',
+          volume: 1.0,
+          voice: 'en-us-x-tpf-local',
         ),
       );
     }
@@ -40,7 +40,7 @@ class AiVoiceSelector {
           pitch: 1.02,
           volume: 1.0,
           voice: 'en-us-x-tpf-local',
-          ),
+        ),
       );
     }
 
@@ -53,7 +53,7 @@ class AiVoiceSelector {
           pitch: 1.04,
           volume: 1.0,
           voice: 'en-us-x-tpf-local',
-          ),
+        ),
       );
     }
 
@@ -66,7 +66,7 @@ class AiVoiceSelector {
           pitch: 1.0,
           volume: 1.0,
           voice: 'en-us-x-tpf-local',
-          ),
+        ),
       );
     }
 

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'package:mobile/features/ai_practice/domain/models/speaking_history_filter.dart';
@@ -20,8 +19,7 @@ class SpeakingHistoryFilterBar extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: SpeakingHistoryFilter.values.length,
-        separatorBuilder: (context, index) =>
-            const SizedBox(width: 8),
+        separatorBuilder: (context, index) => const SizedBox(width: 8),
         itemBuilder: (context, index) {
           final filter = SpeakingHistoryFilter.values[index];
           final isSelected = filter == selectedFilter;
@@ -35,9 +33,7 @@ class SpeakingHistoryFilterBar extends StatelessWidget {
               color: isSelected
                   ? Colors.white
                   : Theme.of(context).colorScheme.onSurface,
-              fontWeight: isSelected
-                  ? FontWeight.w600
-                  : FontWeight.normal,
+              fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
             ),
             side: BorderSide(
               color: isSelected

@@ -1,4 +1,3 @@
-
 import 'package:mobile/features/ai_practice/domain/models/speaking_history_sort.dart';
 import 'package:mobile/features/ai_practice/domain/models/speaking_session_result.dart';
 
@@ -13,41 +12,31 @@ class SpeakingHistorySortService {
 
     switch (sort) {
       case SpeakingHistorySort.newestFirst:
-        sortedSessions.sort(
-          (a, b) => b.completedAt.compareTo(a.completedAt),
-        );
+        sortedSessions.sort((a, b) => b.completedAt.compareTo(a.completedAt));
 
       case SpeakingHistorySort.oldestFirst:
-        sortedSessions.sort(
-          (a, b) => a.completedAt.compareTo(b.completedAt),
-        );
+        sortedSessions.sort((a, b) => a.completedAt.compareTo(b.completedAt));
 
       case SpeakingHistorySort.highestScore:
         sortedSessions.sort(
-          (a, b) => b.metrics.practiceScore.compareTo(
-            a.metrics.practiceScore,
-          ),
+          (a, b) => b.metrics.practiceScore.compareTo(a.metrics.practiceScore),
         );
 
       case SpeakingHistorySort.lowestScore:
         sortedSessions.sort(
-          (a, b) => a.metrics.practiceScore.compareTo(
-            b.metrics.practiceScore,
-          ),
+          (a, b) => a.metrics.practiceScore.compareTo(b.metrics.practiceScore),
         );
 
       case SpeakingHistorySort.longestSession:
         sortedSessions.sort(
-          (a, b) => b.metrics.durationSeconds.compareTo(
-            a.metrics.durationSeconds,
-          ),
+          (a, b) =>
+              b.metrics.durationSeconds.compareTo(a.metrics.durationSeconds),
         );
 
       case SpeakingHistorySort.mostWords:
         sortedSessions.sort(
-          (a, b) => b.metrics.spokenWordCount.compareTo(
-            a.metrics.spokenWordCount,
-          ),
+          (a, b) =>
+              b.metrics.spokenWordCount.compareTo(a.metrics.spokenWordCount),
         );
     }
 

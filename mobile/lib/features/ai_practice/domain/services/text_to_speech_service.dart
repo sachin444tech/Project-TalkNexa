@@ -139,19 +139,19 @@ class TextToSpeechService {
   }
 
   Future<void> stop() async {
-  if (_disposed) {
+    if (_disposed) {
+      _speechCompleter = null;
+      return;
+    }
+
+    await _flutterTts.stop();
+
+    if (_speechCompleter != null && !_speechCompleter!.isCompleted) {
+      _speechCompleter!.complete();
+    }
+
     _speechCompleter = null;
-    return;
   }
-
-  await _flutterTts.stop();
-
-  if (_speechCompleter != null && !_speechCompleter!.isCompleted) {
-    _speechCompleter!.complete();
-  }
-
-  _speechCompleter = null;
-}
 
   Future<void> interrupt() async {
     await stop();
@@ -164,15 +164,15 @@ class TextToSpeechService {
   }
 
   Future<void> dispose() async {
-  if (_disposed) return;
+    if (_disposed) return;
 
-  await _flutterTts.stop();
+    await _flutterTts.stop();
 
-  if (_speechCompleter != null && !_speechCompleter!.isCompleted) {
-    _speechCompleter!.complete();
-  }
+    if (_speechCompleter != null && !_speechCompleter!.isCompleted) {
+      _speechCompleter!.complete();
+    }
 
-  _speechCompleter = null;
-  _disposed = true;
+    _speechCompleter = null;
+    _disposed = true;
   }
 }

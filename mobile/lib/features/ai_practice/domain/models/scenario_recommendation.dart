@@ -1,10 +1,4 @@
-
-
-enum RecommendationPriority {
-  high,
-  medium,
-  low,
-}
+enum RecommendationPriority { high, medium, low }
 
 class ScenarioRecommendation {
   final String scenario;
@@ -23,4 +17,3 @@ class ScenarioRecommendation {
     this.actionTip = 'Practise this scenario to build consistency.',
   });
 }
-

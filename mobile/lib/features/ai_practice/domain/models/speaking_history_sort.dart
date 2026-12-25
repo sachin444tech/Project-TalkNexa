@@ -1,4 +1,3 @@
-
 enum SpeakingHistorySort {
   newestFirst,
   oldestFirst,

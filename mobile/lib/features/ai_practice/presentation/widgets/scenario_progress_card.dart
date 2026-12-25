@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'package:mobile/features/ai_practice/domain/models/speaking_session_result.dart';
@@ -6,28 +5,20 @@ import 'package:mobile/features/ai_practice/domain/models/speaking_session_resul
 class ScenarioProgressCard extends StatelessWidget {
   final List<SpeakingSessionResult> sessions;
 
-  const ScenarioProgressCard({
-    super.key,
-    required this.sessions,
-  });
+  const ScenarioProgressCard({super.key, required this.sessions});
 
   @override
   Widget build(BuildContext context) {
     final scenarioGroups = <String, List<SpeakingSessionResult>>{};
 
     for (final session in sessions) {
-      scenarioGroups.putIfAbsent(
-        session.scenario,
-        () => [],
-      );
+      scenarioGroups.putIfAbsent(session.scenario, () => []);
 
       scenarioGroups[session.scenario]!.add(session);
     }
 
     final scenarios = scenarioGroups.entries.toList()
-      ..sort(
-        (a, b) => b.value.length.compareTo(a.value.length),
-      );
+      ..sort((a, b) => b.value.length.compareTo(a.value.length));
 
     return Card(
       elevation: 0,
@@ -44,10 +35,7 @@ class ScenarioProgressCard extends StatelessWidget {
           children: [
             const Text(
               'Scenario-wise Progress',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 6),
             Text(
@@ -67,14 +55,13 @@ class ScenarioProgressCard extends StatelessWidget {
 
               final totalWords = scenarioSessions.fold<int>(
                 0,
-                (total, session) =>
-                    total + session.metrics.spokenWordCount,
+                (total, session) => total + session.metrics.spokenWordCount,
               );
 
-              final averageScore = scenarioSessions.fold<double>(
+              final averageScore =
+                  scenarioSessions.fold<double>(
                     0,
-                    (total, session) =>
-                        total + session.metrics.practiceScore,
+                    (total, session) => total + session.metrics.practiceScore,
                   ) /
                   scenarioSessions.length;
 
@@ -98,9 +85,7 @@ class ScenarioProgressCard extends StatelessWidget {
                         ),
                         Text(
                           '${averageScore.round()}/100',
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                       ],
                     ),
@@ -111,8 +96,9 @@ class ScenarioProgressCard extends StatelessWidget {
                       child: LinearProgressIndicator(
                         value: progress,
                         minHeight: 8,
-                        backgroundColor:
-                            Theme.of(context).colorScheme.surfaceContainerHighest,
+                        backgroundColor: Theme.of(
+                          context,
+                        ).colorScheme.surfaceContainerHighest,
                       ),
                     ),
 

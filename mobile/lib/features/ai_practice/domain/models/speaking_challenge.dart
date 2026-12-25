@@ -1,4 +1,3 @@
-
 class SpeakingChallenge {
   final String id;
   final String title;

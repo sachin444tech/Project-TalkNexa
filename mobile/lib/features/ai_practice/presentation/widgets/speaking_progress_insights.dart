@@ -1,14 +1,10 @@
-
 import 'package:flutter/material.dart';
 import 'package:mobile/features/ai_practice/domain/models/speaking_session_result.dart';
 
 class SpeakingProgressInsights extends StatelessWidget {
   final List<SpeakingSessionResult> sessions;
 
-  const SpeakingProgressInsights({
-    super.key,
-    required this.sessions,
-  });
+  const SpeakingProgressInsights({super.key, required this.sessions});
 
   @override
   Widget build(BuildContext context) {
@@ -27,9 +23,7 @@ class SpeakingProgressInsights extends StatelessWidget {
 
     final latestScore = scores.last;
 
-    final bestScore = scores.reduce(
-      (a, b) => a > b ? a : b,
-    );
+    final bestScore = scores.reduce((a, b) => a > b ? a : b);
 
     final hasEnoughData = scores.length >= 4;
 
@@ -45,11 +39,11 @@ class SpeakingProgressInsights extends StatelessWidget {
       final earlierScores = scores.sublist(0, splitIndex);
       final recentScores = scores.sublist(splitIndex);
 
-      final earlierAverage = earlierScores.reduce((a, b) => a + b) /
-          earlierScores.length;
+      final earlierAverage =
+          earlierScores.reduce((a, b) => a + b) / earlierScores.length;
 
-      final recentAverage = recentScores.reduce((a, b) => a + b) /
-          recentScores.length;
+      final recentAverage =
+          recentScores.reduce((a, b) => a + b) / recentScores.length;
 
       final difference = recentAverage - earlierAverage;
 
@@ -77,9 +71,7 @@ class SpeakingProgressInsights extends StatelessWidget {
     return Card(
       elevation: 0,
       color: theme.colorScheme.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Column(
@@ -87,10 +79,7 @@ class SpeakingProgressInsights extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(
-                  Icons.auto_awesome,
-                  color: theme.colorScheme.primary,
-                ),
+                Icon(Icons.auto_awesome, color: theme.colorScheme.primary),
                 const SizedBox(width: 8),
                 Text(
                   'Your Progress Insights',
@@ -144,10 +133,7 @@ class SpeakingProgressInsights extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 5),
-                        Text(
-                          insight,
-                          style: theme.textTheme.bodyMedium,
-                        ),
+                        Text(insight, style: theme.textTheme.bodyMedium),
                       ],
                     ),
                   ),
@@ -192,11 +178,7 @@ class _InsightMetric extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            icon,
-            color: theme.colorScheme.primary,
-            size: 21,
-          ),
+          Icon(icon, color: theme.colorScheme.primary, size: 21),
           const SizedBox(height: 10),
           Text(
             value,
